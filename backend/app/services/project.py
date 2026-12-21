@@ -212,3 +212,18 @@ class ProjectService:
         except Exception:
             self.repository.db.rollback()
             raise
+
+    def delete_project(self, project_id: int) -> None:
+        try:
+            project = self.repository.get_by_id(project_id)
+
+            if project is None:
+                raise ResourceNotFoundException("Project", project_id)
+
+            self.repository.delete(project)
+
+            self.repository.db.commit()
+
+        except Exception:
+            self.repository.db.rollback()
+            raise

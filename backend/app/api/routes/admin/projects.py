@@ -55,3 +55,14 @@ def update_admin_project(
     service: ProjectService = Depends(get_project_service),
 ):
     return service.update_project(project_id, project_data)
+
+@router.delete(
+    "/{project_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_admin_mutation_security)],
+)
+def delete_admin_project(
+    project_id: int,
+    service: ProjectService = Depends(get_project_service),
+):
+    service.delete_project(project_id)

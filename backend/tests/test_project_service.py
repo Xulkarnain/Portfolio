@@ -81,6 +81,7 @@ class FakeDatabase:
     def __init__(self):
         self.committed = False
         self.rolled_back = False
+        
 
     def commit(self):
         self.committed = True
@@ -101,6 +102,7 @@ class FakeProjectCreationRepository:
         self.created_data = None
         self.created_project = None
         self.updated_project = None
+        self.deleted_project = None
     def get_portfolio_owner(self):
         return self.owner
 
@@ -141,7 +143,8 @@ class FakeProjectCreationRepository:
         self.updated_project = project
 
         return project
-
+    def delete(self, project):
+        self.deleted_project = project
     def make_project_update_data(**overrides):
         data = {
             "title": "Updated AI Recommendation Engine",
@@ -332,5 +335,42 @@ def test_update_project_duplicate_slug():
             make_project_update_data(),
         )
 
+    assert repository.db.rolled_back is True
+    assert repository.db.committed is False
+
+
+def test_delete_project_success():
+    repository = FakeProjectCreationRepository()
+
+    existing_project = SimpleNamespace(
+        id=101,
+        title="AI Recommendation Engine",
+    )
+
+    repository.get_by_id = lambda project_id: (
+        existing_project if project_id == 101 else None
+    )
+
+    service = ProjectService(repository)
+
+    result = service.delete_project(101)
+
+    assert result is None
+    assert repository.deleted_project is existing_project
+    assert repository.db.committed is True
+    assert repository.db.rolled_back is False
+
+def test_delete_project_not_found():
+    repository = FakeProjectCreationRepository()
+
+    service = ProjectService(repository)
+
+    with pytest.raises(ResourceNotFoundException) as exc_info:
+        service.delete_project(999)
+
+    assert exc_info.value.resource == "Project"
+    assert exc_info.value.resource_id == 999
+
+    assert repository.deleted_project is None
     assert repository.db.rolled_back is True
     assert repository.db.committed is False

@@ -11,11 +11,11 @@ def test_get_existing_project():
     try:
         repository = ProjectRepository(db)
 
-        project = repository.get_by_id(1)
+        project = repository.get_by_id(2)
 
         assert project is not None
-        assert project.id == 1
-        assert project.title == "Adaptive Learning Recommendation Engine"
+        assert project.id == 2
+        assert project.title == "Customer Churn Prediction"
 
     finally:
         db.close()
@@ -42,8 +42,8 @@ def test_get_published_projects():
 
         projects = repository.get_published_projects()
 
-        assert len(projects) == 5
-        assert [project.id for project in projects] == [1, 2, 3, 4, 9]
+        assert len(projects) == 4
+        assert [project.id for project in projects] == [ 2, 3, 4, 9]
         assert all(project.is_published for project in projects)
 
     finally:

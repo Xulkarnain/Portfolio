@@ -5,6 +5,8 @@ from app.models.project import Project
 from app.models.user import User
 from app.models.skill import Skill
 from app.models.project_category import ProjectCategory
+
+
 class ProjectRepository:
     def __init__(self, db: Session):
         self.db = db
@@ -114,6 +116,10 @@ class ProjectRepository:
         self.db.flush()
 
         return project
+    
+    def delete(self, project: Project) -> None:
+        self.db.delete(project)
+        self.db.flush()
 
     def get_by_slug(self, slug: str) -> Project | None:
         statement = select(Project).where(Project.slug == slug)
