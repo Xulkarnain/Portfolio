@@ -1,6 +1,7 @@
 
 from fastapi import APIRouter
 
+
 from app.api.routes import (
     health,
     projects,
@@ -12,10 +13,9 @@ from app.api.routes import (
     contact,
 
 )
-from app.api.routes.admin import auth, projects as admin_projects , skill as admin_skills , experiences as admin_experiences
-
-
-api_router = APIRouter(prefix="/api/v1")
+from app.api.routes.admin import auth, projects as admin_projects , skill as admin_skills , experiences as admin_experiences , education as admin_education , certifications as admin_certifications , posts as admin_posts
+from app.api.routes.admin.contact_messages import router as admin_contact_messages_router
+api_router = APIRouter()
 
 api_router.include_router(health.router)
 api_router.include_router(projects.router)
@@ -30,3 +30,7 @@ api_router.include_router(auth.router)
 api_router.include_router(admin_projects.router)
 api_router.include_router(admin_skills.router)
 api_router.include_router(admin_experiences.router)
+api_router.include_router(admin_education.router)
+api_router.include_router(admin_certifications.router)
+api_router.include_router(admin_posts.router)
+api_router.include_router(admin_contact_messages_router)
