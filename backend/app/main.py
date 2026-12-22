@@ -41,7 +41,7 @@ async def resource_not_found_handler(request: Request, exc: ResourceNotFoundExce
     return JSONResponse(status_code=404, content={"detail": str(exc)})
 
 
-app.include_router(api_router)
+app.include_router(api_router, prefix="/api/v1")
 
 
 @app.get("/")

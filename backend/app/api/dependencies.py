@@ -24,6 +24,12 @@ from app.repositories.post import PostRepository
 from app.services.post import PostService
 from app.repositories.contact import ContactRepository
 from app.services.contact import ContactService
+from app.repositories.dashboard import DashboardRepository
+from app.services.dashboard import DashboardService
+from app.repositories.visitor_analytics import VisitorAnalyticsRepository
+from app.services.visitor_analytics import VisitorAnalyticsService
+from app.repositories.visitor import VisitorRepository
+from app.services.visitor import VisitorService
 
 
 def get_project_repository(
@@ -201,3 +207,43 @@ def require_admin_mutation_security(
     ___: None = Depends(require_csrf_token),
 ) -> None:
     pass
+
+
+def get_dashboard_repository(
+    db: Session = Depends(get_db),
+) -> DashboardRepository:
+    return DashboardRepository(db)
+
+
+def get_dashboard_service(
+    repository: DashboardRepository = Depends(get_dashboard_repository),
+) -> DashboardService:
+    return DashboardService(repository)
+
+
+
+def get_visitor_analytics_repository(
+    db: Session = Depends(get_db),
+) -> VisitorAnalyticsRepository:
+    return VisitorAnalyticsRepository(db)
+
+
+def get_visitor_analytics_service(
+    repository: VisitorAnalyticsRepository = Depends(
+        get_visitor_analytics_repository
+    ),
+) -> VisitorAnalyticsService:
+    return VisitorAnalyticsService(repository)
+
+
+
+def get_visitor_repository(
+    db: Session = Depends(get_db),
+) -> VisitorRepository:
+    return VisitorRepository(db)
+
+
+def get_visitor_service(
+    repository: VisitorRepository = Depends(get_visitor_repository),
+) -> VisitorService:
+    return VisitorService(repository)

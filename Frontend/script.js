@@ -9,7 +9,7 @@ const PortfolioApp = {
     CONFIG
     =====================================================*/
   config: {
-    apiBaseUrl: "https://portfolio-43fm.onrender.com/api/v1",
+    apiBaseUrl: "http://127.0.0.1:8000/api/v1",
     // other settings
 
     // Typing animation
@@ -1210,6 +1210,30 @@ const PortfolioApp = {
   },
 
   /*=====================================================
+  VISITOR ANALYTICS
+=====================================================*/
+
+  analytics: {
+    trackPageView() {
+      const requestedPath = window.location.pathname;
+
+      fetch(`${PortfolioApp.config.apiBaseUrl}/visitor`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          requested_path: requestedPath,
+        }),
+        keepalive: true,
+      }).catch((error) => {
+        // Analytics failure must not affect the portfolio.
+        console.warn("Visitor tracking unavailable:", error);
+      });
+    },
+  },
+
+  /*=====================================================
     CONTACT
     =====================================================*/
 
@@ -1340,6 +1364,8 @@ const PortfolioApp = {
 
   init() {
     this.cacheDom();
+    
+    this.analytics.trackPageView();
 
     this.theme.init();
 
@@ -1366,6 +1392,7 @@ const PortfolioApp = {
     this.certifications.init();
 
     this.blog.init();
+
 
     console.log("Portfolio initialized.");
   },
