@@ -9,6 +9,7 @@ from app.services.auth import AuthService
 from app.core.security import generate_csrf_token
 from app.api.dependencies import require_csrf_token
 from app.api.dependencies import require_admin_origin
+from app.api.dependencies import require_admin_mutation_security
 router = APIRouter(prefix="/admin/auth", tags=["Admin Authentication"])
 
 
@@ -72,3 +73,27 @@ def get_admin_profile(
         "is_active": current_admin.is_active,
     }
 
+@router.post(
+    "/logout",
+    dependencies=[Depends(require_admin_mutation_security)],
+)
+def admin_logout(response: Response):
+    is_production = settings.environment == "production"
+
+    response.delete_cookie(
+        key="admin_access_token",
+        path="/",
+        httponly=True,
+        secure=is_production,
+        samesite="none" if is_production else "lax",
+    )
+
+    response.delete_cookie(
+        key="admin_csrf_token",
+        path="/",
+        httponly=False,
+        secure=is_production,
+        samesite="none" if is_production else "lax",
+    )
+
+    return {"message": "Logout successful"}
