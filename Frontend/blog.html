@@ -22,9 +22,7 @@
 
   <body>
     <main class="blog-detail-container">
-      <a href="index(1).html#blog" class="back-to-blog">
-        &larr; Back to Blog
-      </a>
+      <a href="index.html#blog" class="back-to-blog"> &larr; Back to Blog </a>
 
       <article id="blog-article" class="blog-article">
         <p id="article-category" class="article-category"></p>
@@ -32,6 +30,32 @@
         <h1 id="article-title">Loading article...</h1>
 
         <div id="article-meta" class="article-meta"></div>
+
+        <section id="article-summary-card" class="article-summary-card" hidden>
+          <span class="summary-label">ABOUT THIS ARTICLE</span>
+          <p id="article-summary"></p>
+        </section>
+
+        <a
+          id="external-article-link"
+          class="external-article-card"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >
+          <span class="external-icon">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </span>
+
+          <span class="external-link-content">
+            <strong>Read the original article</strong>
+            <small>Continue reading at the original publication.</small>
+            <span class="external-link-action"
+              >Read Article <span>↗</span></span
+            >
+          </span>
+        </a>
 
         <img id="article-cover" class="article-cover" alt="" hidden />
 
@@ -41,10 +65,10 @@
       <div id="article-error" hidden>
         <h2>Article unavailable</h2>
         <p id="error-message"></p>
-        <a href="index(1).html#blog">Return to Blog</a>
+        <a href="index.html#blog">Return to Blog</a>
       </div>
     </main>
 
-    <script src="blog-detail.js"></script>
+    <script src="blog.js"></script>
   </body>
 </html>

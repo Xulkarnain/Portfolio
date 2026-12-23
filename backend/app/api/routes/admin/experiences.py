@@ -15,9 +15,8 @@ from app.schemas.experience import (
     AdminExperienceResponse,
 )
 
-
 router = APIRouter(
-    prefix="/experiences",
+    prefix="/admin/experiences",
     tags=["Admin Experiences"],
 )
 

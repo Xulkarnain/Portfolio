@@ -10,6 +10,7 @@ from app.schemas.skill import (
     AdminSkillCreate,
     AdminSkillUpdate,
     AdminSkillResponse,
+    AdminSkillCategoryResponse,
 )
 from app.services.skill import SkillService
 
@@ -30,6 +31,15 @@ def get_admin_skills(
 ):
     return service.get_all_skills()
 
+@router.get(
+    "/categories",
+    response_model=list[AdminSkillCategoryResponse],
+)
+def get_admin_skill_categories(
+    current_admin: AdminUser = Depends(get_current_admin),
+    service: SkillService = Depends(get_skill_service),
+):
+    return service.get_all_categories()
 
 @router.get(
     "/{skill_id}",

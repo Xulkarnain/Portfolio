@@ -17,7 +17,7 @@ from app.schemas.certification import (
 
 
 router = APIRouter(
-    prefix="/certifications",
+    prefix="/admin/certifications",
     tags=["Admin - Certifications"],
 )
 

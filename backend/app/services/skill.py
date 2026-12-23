@@ -17,6 +17,8 @@ class SkillService:
     def get_public_skills(self):
         return self.repository.get_all_categories_with_skills()
 
+    def get_all_categories(self):
+        return self.repository.get_all_categories_with_skills()
     # Admin operations
 
     def get_all_skills(self):

@@ -21,6 +21,12 @@ class SkillCategoryPublicResponse(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
+class AdminSkillCategoryResponse(BaseModel):
+    id: int
+    name: str
+    display_order: int
+
+    model_config = ConfigDict(from_attributes=True)
 
 # Admin schemas
 

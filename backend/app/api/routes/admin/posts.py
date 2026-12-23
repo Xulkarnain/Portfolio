@@ -14,7 +14,7 @@ from app.schemas.post import (
 
 
 router = APIRouter(
-    prefix="/posts",
+    prefix="/admin/posts",
     tags=["Admin - Posts"],
 )
 

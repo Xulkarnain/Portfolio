@@ -17,7 +17,7 @@ from app.schemas.education import (
 
 
 router = APIRouter(
-    prefix="/education",
+    prefix="/admin/education",
     tags=["Admin - Education"],
 )
 

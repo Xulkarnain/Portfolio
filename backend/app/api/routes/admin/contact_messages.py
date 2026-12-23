@@ -13,7 +13,7 @@ from app.schemas.contact import (
 )
 
 router = APIRouter(
-    prefix="/contact-messages",
+    prefix="/admin/contact-messages",
     tags=["Admin - Contact Messages"],
 )
 
