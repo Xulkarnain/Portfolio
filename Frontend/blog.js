@@ -4,7 +4,7 @@
 ========================================= */
 
 const BlogDetail = {
-  apiBaseUrl: "https://portfolio-43fm.onrender.com",
+  apiBaseUrl: "https://portfolio-43fm.onrender.com/api/v1",
 
   async init() {
     // Only run on the article detail page.

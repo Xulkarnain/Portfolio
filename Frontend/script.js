@@ -9,7 +9,7 @@ const PortfolioApp = {
     CONFIG
     =====================================================*/
   config: {
-    apiBaseUrl: "https://portfolio-43fm.onrender.com",
+    apiBaseUrl: "https://portfolio-43fm.onrender.com/api/v1",
     // other settings
 
     // Typing animation
