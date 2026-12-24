@@ -10,13 +10,13 @@ app = FastAPI(title=settings.app_name, debug=settings.debug)
 
 # CORS configuration for local frontend development
 
-# CORS configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://127.0.0.1:5500",
         "http://localhost:5500",
         "https://zulkarnain.vercel.app",
+        "https://zulkarnain-m6geu74lp-axon-dc30.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=[
@@ -33,7 +33,6 @@ app.add_middleware(
         "X-CSRF-Token",
     ],
 )
-
 
 
 @app.exception_handler(ResourceNotFoundException)
