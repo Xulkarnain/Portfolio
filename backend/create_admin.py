@@ -3,8 +3,8 @@ import getpass
 
 from sqlalchemy import select
 
-from app.database.session import SessionLocal
 from app.models.admin_user import AdminUser
+from app.database.session import SessionLocal
 from app.core.security import hash_password
 
 
