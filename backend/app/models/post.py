@@ -3,14 +3,14 @@ from datetime import datetime
 from sqlalchemy import (
     BigInteger,
     CheckConstraint,
+    DateTime,
     ForeignKey,
     String,
     Text,
     UniqueConstraint,
     func,
-    DateTime
 )
-from sqlalchemy.orm import Mapped, mapped_column , relationship 
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base
 
@@ -18,18 +18,11 @@ from app.database.base import Base
 class Post(Base):
     __tablename__ = "posts"
 
-    id: Mapped[int] = mapped_column(
-        BigInteger,
-        primary_key=True,
-    )
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
 
     owner_id: Mapped[int] = mapped_column(
         BigInteger,
-        ForeignKey(
-            "users.id",
-            ondelete="RESTRICT",
-            onupdate="CASCADE",
-        ),
+        ForeignKey("users.id", ondelete="RESTRICT", onupdate="CASCADE"),
         nullable=False,
     )
 
@@ -38,46 +31,16 @@ class Post(Base):
         back_populates="posts",
     )
 
-    source: Mapped[str] = mapped_column(
-        String(30),
-        nullable=False,
-    )
+    source: Mapped[str] = mapped_column(String(30), nullable=False)
+    external_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    external_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
-    external_id: Mapped[str | None] = mapped_column(
-        String(100),
-        nullable=True,
-    )
+    title: Mapped[str] = mapped_column(String(250), nullable=False)
+    slug: Mapped[str] = mapped_column(String(280), nullable=False, unique=True)
 
-    external_url: Mapped[str | None] = mapped_column(
-        String(500),
-        nullable=True,
-    )
-
-    title: Mapped[str] = mapped_column(
-        String(250),
-        nullable=False,
-    )
-
-    slug: Mapped[str] = mapped_column(
-        String(280),
-        nullable=False,
-        unique=True,
-    )
-
-    excerpt: Mapped[str | None] = mapped_column(
-        String(500),
-        nullable=True,
-    )
-
-    content: Mapped[str | None] = mapped_column(
-        Text,
-        nullable=True,
-    )
-
-    cover_image_url: Mapped[str | None] = mapped_column(
-        String(500),
-        nullable=True,
-    )
+    excerpt: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    content: Mapped[str | None] = mapped_column(Text, nullable=True)
+    cover_image_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
     published_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
@@ -94,6 +57,7 @@ class Post(Base):
         DateTime(timezone=True),
         nullable=False,
         server_default=func.now(),
+        onupdate=func.now(),
     )
 
     __table_args__ = (

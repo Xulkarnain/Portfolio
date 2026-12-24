@@ -1,0 +1,182 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visitor Analytics | Zulkarnain Admin</title>
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+
+  <body class="dashboard-page">
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-mark">Z.</span>
+          <div>
+            <h2>Zulkarnain</h2>
+            <p>Admin Panel</p>
+          </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+          <a href="./index.html">Overview</a>
+          <a href="./projects.html">Projects</a>
+          <a href="./skills.html">Skills</a>
+          <a href="./experience.html">Experience</a>
+          <a href="./education.html">Education</a>
+          <a href="./certifications.html">Certifications</a>
+          <a href="./posts.html">Blog Posts</a>
+          <a href="./messages.html">Messages</a>
+          <a href="./analytics.html" class="active">Visitor Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="../../index.html" target="_blank">View Portfolio</a>
+          <button id="logout-button" class="secondary-button">
+            Sign out
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">ANALYTICS</p>
+            <h1>Visitor Analytics</h1>
+          </div>
+
+          <div class="admin-profile">
+            <span class="admin-avatar">Z</span>
+            <span id="admin-email">Loading...</span>
+          </div>
+        </header>
+
+        <section class="projects-heading">
+          <div>
+            <h2>Website Traffic</h2>
+            <p>Understand how visitors interact with your portfolio.</p>
+          </div>
+
+          <div class="projects-heading-actions">
+            <button id="refresh-analytics" class="secondary-button">
+              Refresh
+            </button>
+          </div>
+        </section>
+
+        <div id="analytics-error" class="error-message" hidden></div>
+
+        <section class="projects-toolbar">
+          <div>
+            <label for="analytics-period">Time period</label>
+            <select id="analytics-period">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="analytics-stats">
+          <article class="analytics-stat-card">
+            <p>Total Page Views</p>
+            <h2 id="total-page-views">—</h2>
+            <span>Across selected period</span>
+          </article>
+
+          <article class="analytics-stat-card">
+            <p>Unique Visitors</p>
+            <h2 id="unique-visitors">—</h2>
+            <span>Distinct tracked visitors</span>
+          </article>
+        </section>
+
+        <section class="analytics-section">
+          <div class="projects-heading">
+            <div>
+              <h2>Daily Traffic</h2>
+              <p>Page views recorded each day.</p>
+            </div>
+          </div>
+
+          <div class="panel projects-panel">
+            <div id="daily-stats" class="analytics-chart">
+              <p class="table-message">Loading analytics...</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="analytics-section">
+          <div class="projects-heading">
+            <div>
+              <h2>Popular Pages</h2>
+              <p>Pages receiving the most visits.</p>
+            </div>
+          </div>
+
+          <div class="panel projects-panel">
+            <div class="projects-table-wrapper">
+              <table class="projects-table">
+                <thead>
+                  <tr>
+                    <th>Page</th>
+                    <th>Page Views</th>
+                  </tr>
+                </thead>
+                <tbody id="popular-pages-body">
+                  <tr>
+                    <td colspan="2" class="table-message">
+                      Loading pages...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="analytics-section">
+          <div class="projects-heading">
+            <div>
+              <h2>Recent Visitors</h2>
+              <p>Latest recorded visitor activity.</p>
+            </div>
+          </div>
+
+          <div class="panel projects-panel">
+            <div class="projects-table-wrapper">
+              <table class="projects-table">
+                <thead>
+                  <tr>
+                    <th>Page</th>
+                    <th>Device</th>
+                    <th>Browser</th>
+                    <th>Operating System</th>
+                    <th>Referrer</th>
+                    <th>Visited At</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-visitors-body">
+                  <tr>
+                    <td colspan="6" class="table-message">
+                      Loading visitors...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          Visitor Analytics
+        </footer>
+      </main>
+    </div>
+
+    <script type="module" src="./js/analytics.js"></script>
+  </body>
+</html>

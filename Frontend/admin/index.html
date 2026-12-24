@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Zulkarnain Admin</title>
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body class="dashboard-page">
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <a href="./index.html" class="sidebar-brand">
+          <span class="brand-mark">Z.</span>
+          <span>Admin Panel</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+          <a href="./index.html" class="nav-link active">Overview</a>
+          <a href="./projects.html" class="nav-link">Projects</a>
+          <a href="./skills.html" class="nav-link">Skills</a>
+          <a href="./experience.html" class="nav-link">Experience</a>
+          <a href="./education.html" class="nav-link">Education</a>
+          <a href="./certifications.html" class="nav-link active">Certifications</a>
+          <a href="./posts.html" class="nav-link active">Blog Posts</a>
+          <a href="./messages.html" class="nav-link active">Messages</a>
+          <a href="./analytics.html" class="active">Visitor Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="../index.html" class="nav-link">View Portfolio ↗</a>
+          <button id="logout-button" class="logout-button">Sign out</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">WORKSPACE / OVERVIEW</p>
+            <h1>Dashboard</h1>
+          </div>
+
+          <div class="admin-profile">
+            <div class="profile-avatar">Z</div>
+            <div>
+              <strong id="admin-email">Administrator</strong>
+              <span>Admin</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="welcome-section">
+          <div>
+            <h2>Welcome back.</h2>
+            <p>Here's what's happening with your portfolio.</p>
+          </div>
+          <button id="refresh-dashboard" class="secondary-button">
+            ↻ Refresh data
+          </button>
+        </section>
+
+        <p id="dashboard-error" class="error-message" role="alert"></p>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span>Total Projects</span>
+            <strong id="total-projects">—</strong>
+            <small>Published: <span id="published-projects">—</span></small>
+          </article>
+
+          <article class="stat-card">
+            <span>Total Skills</span>
+            <strong id="total-skills">—</strong>
+            <small>Technical capabilities</small>
+          </article>
+
+          <article class="stat-card">
+            <span>Experience</span>
+            <strong id="total-experiences">—</strong>
+            <small>Career records</small>
+          </article>
+
+          <article class="stat-card">
+            <span>Education</span>
+            <strong id="total-education">—</strong>
+            <small>Education records</small>
+          </article>
+
+          <article class="stat-card">
+            <span>Certifications</span>
+            <strong id="total-certifications">—</strong>
+            <small>Credentials</small>
+          </article>
+
+          <article class="stat-card">
+            <span>Blog Posts</span>
+            <strong id="total-posts">—</strong>
+            <small>Published: <span id="published-posts">—</span></small>
+          </article>
+
+          <article class="stat-card">
+            <span>Messages</span>
+            <strong id="total-messages">—</strong>
+            <small>Unread: <span id="unread-messages">—</span></small>
+          </article>
+        </section>
+
+        <section class="activity-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Recent Messages</h3>
+                <p>Latest portfolio inquiries</p>
+              </div>
+            </div>
+            <div id="recent-messages" class="activity-list">
+              <p class="muted">Loading messages...</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Recent Blog Posts</h3>
+                <p>Latest content updates</p>
+              </div>
+            </div>
+            <div id="recent-posts" class="activity-list">
+              <p class="muted">Loading posts...</p>
+            </div>
+          </article>
+        </section>
+
+        <footer class="dashboard-footer">
+          Portfolio Administration · Local Development
+        </footer>
+      </main>
+    </div>
+
+    <script type="module" src="./admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Posts | Zulkarnain Admin</title>
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+
+  <body class="dashboard-page">
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <a href="./index.html" class="sidebar-brand">
+          <span class="brand-mark">Z.</span>
+          <span>Admin Panel</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./projects.html" class="nav-link">Projects</a>
+          <a href="./skills.html" class="nav-link">Skills</a>
+          <a href="./experience.html" class="nav-link">Experience</a>
+          <a href="./education.html" class="nav-link">Education</a>
+          <a href="./certifications.html" class="nav-link">Certifications</a>
+          <a href="./posts.html" class="nav-link active">Blog Posts</a>
+          <a href="./messages.html" class="nav-link active">Messages</a>
+          <a href="./analytics.html" class="active">Visitor Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="../index.html" class="nav-link">View Portfolio ↗</a>
+          <button id="logout-button" class="logout-button">Sign out</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">WORKSPACE / BLOG POSTS</p>
+            <h1>Blog Posts</h1>
+          </div>
+
+          <div class="admin-profile">
+            <div class="profile-avatar">Z</div>
+            <div>
+              <strong id="admin-email">Administrator</strong>
+              <span>Admin</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="projects-heading">
+          <div>
+            <h2>Manage blog posts</h2>
+            <p>Manage your portfolio articles and external publications.</p>
+          </div>
+
+          <div class="projects-heading-actions">
+            <button id="refresh-posts" class="secondary-button">
+              ↻ Refresh
+            </button>
+
+            <button id="create-post-button" class="primary-button">
+              + New Post
+            </button>
+          </div>
+        </section>
+
+        <p id="posts-error" class="error-message" role="alert"></p>
+
+        <section class="projects-toolbar">
+          <input
+            type="search"
+            id="posts-search"
+            placeholder="Search title, slug or excerpt..."
+            aria-label="Search blog posts"
+          />
+
+          <select id="posts-source-filter" aria-label="Filter by source">
+            <option value="all">All Sources</option>
+            <option value="portfolio">Portfolio</option>
+            <option value="devto">Dev.to</option>
+            <option value="medium">Medium</option>
+            <option value="linkedin">LinkedIn</option>
+          </select>
+
+          <select id="posts-status-filter" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="published">Published</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="draft">Draft</option>
+          </select>
+        </section>
+
+        <section class="panel projects-panel">
+          <div class="projects-table-wrapper">
+            <table class="projects-table">
+              <thead>
+                <tr>
+                  <th>Title / Slug</th>
+                  <th>Source</th>
+                  <th>Publication Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="posts-table-body">
+                <tr>
+                  <td colspan="5" class="table-message">
+                    Loading blog posts...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="posts-count" class="projects-count">
+            Loading blog posts...
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          Portfolio Administration · Local Development
+        </footer>
+
+        <!-- CREATE / EDIT MODAL -->
+        <div id="post-modal" class="modal-overlay" hidden>
+          <div class="project-modal">
+            <div class="modal-header">
+              <div>
+                <p class="eyebrow">BLOG POST MANAGEMENT</p>
+                <h2 id="modal-title">Create Blog Post</h2>
+              </div>
+
+              <button
+                type="button"
+                id="close-post-modal"
+                class="modal-close"
+                aria-label="Close modal"
+              >
+                &times;
+              </button>
+            </div>
+
+            <form id="post-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="post-source">Source</label>
+                  <select id="post-source" name="source" required>
+                    <option value="portfolio">Portfolio</option>
+                    <option value="devto">Dev.to</option>
+                    <option value="medium">Medium</option>
+                    <option value="linkedin">LinkedIn</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="post-external-id">External ID</label>
+                  <input
+                    id="post-external-id"
+                    name="external_id"
+                    type="text"
+                    maxlength="100"
+                    placeholder="Optional external ID"
+                  />
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="post-title">Title</label>
+                  <input
+                    id="post-title"
+                    name="title"
+                    type="text"
+                    maxlength="250"
+                    required
+                    placeholder="Enter post title"
+                  />
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="post-slug">Slug</label>
+                  <input
+                    id="post-slug"
+                    name="slug"
+                    type="text"
+                    maxlength="280"
+                    pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
+                    required
+                    placeholder="my-blog-post"
+                  />
+                  <small>Lowercase letters, numbers and hyphens only.</small>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="post-excerpt">Excerpt</label>
+                  <textarea
+                    id="post-excerpt"
+                    name="excerpt"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="Short description of your article..."
+                  ></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="post-content">Content</label>
+                  <textarea
+                    id="post-content"
+                    name="content"
+                    rows="8"
+                    placeholder="Write your article content..."
+                  ></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="post-cover-image">Cover Image URL</label>
+                  <input
+                    id="post-cover-image"
+                    name="cover_image_url"
+                    type="url"
+                    placeholder="https://example.com/image.jpg"
+                  />
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="post-external-url">External Article URL</label>
+                  <input
+                    id="post-external-url"
+                    name="external_url"
+                    type="url"
+                    placeholder="https://dev.to/..."
+                  />
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="post-published-at">Publication Date</label>
+                  <input
+                    id="post-published-at"
+                    name="published_at"
+                    type="datetime-local"
+                  />
+                  <small>
+                    Leave empty to save as a draft. Future dates are scheduled.
+                  </small>
+                </div>
+              </div>
+
+              <p id="post-form-error" class="error-message" role="alert"></p>
+
+              <div class="modal-actions">
+                <button type="button" id="cancel-post" class="secondary-button">
+                  Cancel
+                </button>
+
+                <button type="submit" id="save-post" class="primary-button">
+                  Save Post
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./js/posts.js"></script>
+  </body>
+</html>

@@ -47,3 +47,46 @@ class ProjectPublicResponse(BaseModel):
     skills: list[SkillPublicResponse] = Field(default_factory=list)
 
     model_config = ConfigDict(from_attributes=True)
+
+
+from typing import Literal
+
+
+
+
+class AdminProjectCreate(ProjectBase):
+    categories: list[Literal["ai", "backend", "data"]] = Field(
+        default_factory=list
+    )
+
+    skill_ids: list[int] = Field(
+        default_factory=list
+    )
+
+
+class AdminProjectUpdate(BaseModel):
+    title: str = Field(min_length=1, max_length=150)
+    slug: str = Field(min_length=1, max_length=180)
+    short_description: str = Field(min_length=1, max_length=300)
+
+    detailed_description: str | None
+    github_url: HttpUrl | None
+    live_url: HttpUrl | None
+
+    is_featured: bool
+    is_published: bool
+    display_order: int
+
+    categories: list[Literal["ai", "backend", "data"]]
+    skill_ids: list[int]
+
+class AdminProjectResponse(ProjectBase):
+    id: int
+    owner_id: int
+    created_at: datetime
+    updated_at: datetime
+
+    categories: list[str] = Field(default_factory=list)
+    skills: list[SkillPublicResponse] = Field(default_factory=list)
+
+    model_config = ConfigDict(from_attributes=True)

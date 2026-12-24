@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects | Zulkarnain Admin</title>
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+
+  <body class="dashboard-page">
+    <div class="admin-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <a href="./index.html" class="sidebar-brand">
+          <span class="brand-mark">Z.</span>
+          <span>Admin Panel</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./projects.html" class="nav-link active">Projects</a>
+          <a href="./skills.html" class="nav-link">Skills</a>
+          <a href="./experience.html" class="nav-link">Experience</a>
+          <a href="./education.html" class="nav-link">Education</a>
+          <a href="./certifications.html" class="nav-link active">Certifications</a>
+          <a href="./posts.html" class="nav-link active">Blog Posts</a>
+          <a href="./messages.html" class="nav-link active">Messages</a>
+          <a href="./analytics.html" class="active">Visitor Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="../index.html" class="nav-link">View Portfolio ↗</a>
+          <button id="logout-button" class="logout-button">Sign out</button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">WORKSPACE / PROJECTS</p>
+            <h1>Projects</h1>
+          </div>
+
+          <div class="admin-profile">
+            <div class="profile-avatar">Z</div>
+            <div>
+              <strong id="admin-email">Administrator</strong>
+              <span>Admin</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- PAGE HEADING -->
+        <section class="projects-heading">
+          <div>
+            <h2>Manage projects</h2>
+            <p>Create, organize, and manage your portfolio projects.</p>
+          </div>
+
+          <div class="projects-heading-actions">
+            <button id="refresh-projects" class="secondary-button">
+              ↻ Refresh
+            </button>
+
+            <button id="create-project-button" class="primary-button">
+              + New Project
+            </button>
+          </div>
+        </section>
+
+        <p id="projects-error" class="error-message" role="alert"></p>
+
+        <!-- SEARCH AND FILTERS -->
+        <section class="projects-toolbar">
+          <input
+            type="search"
+            id="project-search"
+            placeholder="Search projects..."
+            aria-label="Search projects"
+          />
+
+          <select id="project-filter" aria-label="Filter projects">
+            <option value="all">All projects</option>
+            <option value="published">Published</option>
+            <option value="draft">Drafts</option>
+            <option value="featured">Featured</option>
+          </select>
+        </section>
+
+        <!-- PROJECTS TABLE -->
+        <section class="panel projects-panel">
+          <div class="projects-table-wrapper">
+            <table class="projects-table">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Categories</th>
+                  <th>Status</th>
+                  <th>Featured</th>
+                  <th>Order</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="projects-table-body">
+                <tr>
+                  <td colspan="6" class="table-message">Loading projects...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="projects-count" class="projects-count">
+            Loading projects...
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          Portfolio Administration · Local Development
+        </footer>
+
+        <!-- CREATE / EDIT PROJECT MODAL -->
+        <div id="project-modal" class="modal-overlay" hidden>
+          <div class="project-modal">
+            <div class="modal-header">
+              <div>
+                <p class="eyebrow">PROJECT MANAGEMENT</p>
+                <h2 id="modal-title">Create Project</h2>
+              </div>
+
+              <button
+                type="button"
+                id="close-project-modal"
+                class="modal-close"
+                aria-label="Close modal"
+              >
+                &times;
+              </button>
+            </div>
+
+            <form id="project-form">
+              <div class="form-grid">
+                <!-- TITLE -->
+                <div class="form-group">
+                  <label for="project-title">Project Title</label>
+                  <input
+                    id="project-title"
+                    name="title"
+                    type="text"
+                    required
+                    maxlength="150"
+                  />
+                </div>
+
+                <!-- SLUG -->
+                <div class="form-group">
+                  <label for="project-slug">Slug</label>
+                  <input
+                    id="project-slug"
+                    name="slug"
+                    type="text"
+                    required
+                    maxlength="180"
+                  />
+                </div>
+
+                <!-- SHORT DESCRIPTION -->
+                <div class="form-group full-width">
+                  <label for="project-short-description">
+                    Short Description
+                  </label>
+
+                  <textarea
+                    id="project-short-description"
+                    name="short_description"
+                    required
+                    maxlength="300"
+                  ></textarea>
+                </div>
+
+                <!-- DETAILED DESCRIPTION -->
+                <div class="form-group full-width">
+                  <label for="project-detailed-description">
+                    Detailed Description
+                  </label>
+
+                  <textarea
+                    id="project-detailed-description"
+                    name="detailed_description"
+                    rows="5"
+                  ></textarea>
+                </div>
+
+                <!-- GITHUB URL -->
+                <div class="form-group">
+                  <label for="project-github">GitHub URL</label>
+                  <input id="project-github" name="github_url" type="url" />
+                </div>
+
+                <!-- LIVE URL -->
+                <div class="form-group">
+                  <label for="project-live">Live Demo URL</label>
+                  <input id="project-live" name="live_url" type="url" />
+                </div>
+
+                <!-- CATEGORIES -->
+                <div class="form-group full-width">
+                  <label>Categories</label>
+
+                  <div class="selection-group">
+                    <label>
+                      <input type="checkbox" name="categories" value="ai" />
+                      AI
+                    </label>
+
+                    <label>
+                      <input
+                        type="checkbox"
+                        name="categories"
+                        value="backend"
+                      />
+                      Backend
+                    </label>
+
+                    <label>
+                      <input type="checkbox" name="categories" value="data" />
+                      Data
+                    </label>
+                  </div>
+                </div>
+
+                <!-- SKILLS -->
+                <div class="form-group full-width">
+                  <label>Assign Skills</label>
+
+                  <div id="project-skills" class="skills-selection">
+                    Loading skills...
+                  </div>
+                </div>
+
+                <!-- DISPLAY ORDER -->
+                <div class="form-group">
+                  <label for="project-display-order"> Display Order </label>
+
+                  <input
+                    id="project-display-order"
+                    name="display_order"
+                    type="number"
+                    min="0"
+                    value="0"
+                    required
+                  />
+                </div>
+
+                <!-- FEATURED AND PUBLISHED -->
+                <div class="form-group full-width">
+                  <div class="selection-group">
+                    <label>
+                      <input type="checkbox" id="project-featured" />
+                      Featured Project
+                    </label>
+
+                    <label>
+                      <input type="checkbox" id="project-published" />
+                      Published
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FORM ERROR -->
+              <p id="project-form-error" class="error-message" role="alert"></p>
+
+              <!-- FORM ACTIONS -->
+              <div class="modal-actions">
+                <button
+                  type="button"
+                  id="cancel-project"
+                  class="secondary-button"
+                >
+                  Cancel
+                </button>
+
+                <button type="submit" id="save-project" class="primary-button">
+                  Save Project
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./js/projects.js"></script>
+  </body>
+</html>
