@@ -952,8 +952,8 @@ ABOUT
 
   grid-template-columns: 1.2fr 0.9fr;
 
-  gap: 4rem;
-
+  gap: 0rem;
+  min-height: auto;
   align-items: start;
 }
 
@@ -962,11 +962,11 @@ ABOUT
 
   flex-direction: column;
 
-  gap: 1.5rem;
+  gap: 0rem;
 }
 
 .about-content p {
-  font-size: 1.05rem;
+  font-size: 0rem;
 
   color: var(--text-light);
 }
@@ -984,7 +984,7 @@ HIGHLIGHT GRID
 
   grid-template-columns: repeat(2, 1fr);
 
-  gap: 1.5rem;
+  gap: 0rem;
 }
 
 /*==========================================================
@@ -1804,7 +1804,7 @@ BLOG
 
   background: rgba(79, 70, 229, 0.12);
 
-  color: var(--primary-light);
+  color: blue;
 
   font-size: 0.85rem;
 
@@ -2356,7 +2356,6 @@ TOAST
   opacity: 0.7;
 }
 
-
 /* =========================================
    BLOG DETAIL PAGE — PREMIUM EDITORIAL
 ========================================= */
@@ -2625,7 +2624,6 @@ TOAST
     font-size: 0.95rem;
   }
 }
-
 
 /* ==========================================================
    MOBILE CARD & TYPOGRAPHY REFINEMENTS

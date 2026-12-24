@@ -328,13 +328,15 @@ const PortfolioApp = {
     typingWords: [
       "AI Engineer",
 
-      "Machine Learning Engineer",
+      "AI System Design",
+      
+      "Wanna Be Photographer",
+      
+      "Software Engineer",
 
-      "Backend Developer",
+      "Machine Learning",
 
-      "FastAPI Developer",
 
-      "Building Intelligent Systems",
     ],
 
     init() {
