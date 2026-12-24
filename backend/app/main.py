@@ -18,6 +18,7 @@ app.add_middleware(
         "https://zulkarnain.vercel.app",
         "https://zulkarnain-m6geu74lp-axon-dc30.vercel.app",
         "zulkarnain-7cp3bc8m1-axon-dc30.vercel.app",
+        "https://zulkarnain-git-main-axon-dc30.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=[
