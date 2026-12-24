@@ -61,8 +61,8 @@ def admin_login(
     return {
         "message": "Login successful",
         "admin_id": admin_id,
+        "csrf_token": csrf_token,
     }
-
 @router.get("/me")
 def get_admin_profile(
     current_admin: AdminUser = Depends(get_current_admin),
