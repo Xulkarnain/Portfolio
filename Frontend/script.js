@@ -331,7 +331,7 @@ const PortfolioApp = {
       "AI System Design",
       
       "Wanna Be Photographer",
-      
+
       "Software Engineer",
 
       "Machine Learning",
@@ -980,7 +980,8 @@ const PortfolioApp = {
         });
       };
 
-      return `${formatDate(record.start_date)} – Expected Graduation ${formatDate(record.end_date)}`;
+      return `Started: ${formatDate(record.start_date)}
+               Graduation: ${formatDate(record.end_date)}`;
     },
   },
 
