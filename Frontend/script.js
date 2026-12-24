@@ -329,14 +329,12 @@ const PortfolioApp = {
       "AI Engineer",
 
       "AI System Design",
-      
+
       "Wanna Be Photographer",
 
       "Software Engineer",
 
       "Machine Learning",
-
-
     ],
 
     init() {
@@ -572,7 +570,17 @@ const PortfolioApp = {
 
       // Company
       const company = document.createElement("h4");
-      company.textContent = experience.company;
+
+      if (experience.external_url) {
+        const companyLink = document.createElement("a");
+        companyLink.href = experience.external_url;
+        companyLink.textContent = experience.company;
+        companyLink.target = "_blank";
+        companyLink.rel = "noopener noreferrer";
+        company.appendChild(companyLink);
+      } else {
+        company.textContent = experience.company;
+      }
 
       // Description
       const description = document.createElement("p");
@@ -1367,7 +1375,7 @@ const PortfolioApp = {
 
   init() {
     this.cacheDom();
-    
+
     this.analytics.trackPageView();
 
     this.theme.init();
@@ -1395,7 +1403,6 @@ const PortfolioApp = {
     this.certifications.init();
 
     this.blog.init();
-
 
     console.log("Portfolio initialized.");
   },
