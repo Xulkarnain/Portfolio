@@ -36,7 +36,7 @@ class ProjectCategory(Base):
 
     __table_args__ = (
         CheckConstraint(
-            "category IN ('ai', 'backend', 'data')",
+            "category IN ('ai', 'system-design', 'data')",
             name="ck_project_categories_valid_category",
         ),
         Index(

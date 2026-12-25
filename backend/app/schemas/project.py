@@ -55,7 +55,7 @@ from typing import Literal
 
 
 class AdminProjectCreate(ProjectBase):
-    categories: list[Literal["ai", "backend", "data"]] = Field(
+    categories: list[Literal["ai", "system-design", "data"]] = Field(
         default_factory=list
     )
 
@@ -77,7 +77,7 @@ class AdminProjectUpdate(BaseModel):
     is_published: bool
     display_order: int
 
-    categories: list[Literal["ai", "backend", "data"]]
+    categories: list[Literal["ai", "system-design", "data"]]
     skill_ids: list[int]
 
 class AdminProjectResponse(ProjectBase):

@@ -76,7 +76,7 @@ class ProjectService:
                 )
 
             # 5. Validate project categories.
-            allowed_categories = {"ai", "backend", "data"}
+            allowed_categories = {"ai", "system-design", "data"}
 
             invalid_categories = [
                 category
@@ -172,7 +172,7 @@ class ProjectService:
                 )
 
             # 5. Validate categories.
-            allowed_categories = {"ai", "backend", "data"}
+            allowed_categories = {"ai", "system-design", "data"}
 
             invalid_categories = [
                 category
